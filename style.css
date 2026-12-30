@@ -1,0 +1,37 @@
+﻿
+*{box-sizing:border-box}body{margin:0;background:#f0f5fb;color:#102748;font:15px "Segoe UI",sans-serif}main,nav,footer{max-width:1070px;margin:auto;padding:0 22px}nav,header,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{height:86px}strong{display:flex;align-items:center;gap:10px;font-size:23px;letter-spacing:-1px}button,input,select{font:inherit;color:inherit;border:1px solid #d5e0ef;background:white;padding:11px;border-radius:12px;min-width:0}button,select{cursor:pointer}button{font-weight:600}button:hover{filter:brightness(.94)}.primary{background:#1456d9;color:white;border:none;padding:13px 18px}main{display:grid;grid-template-columns:365px minmax(0,1fr);gap:24px;align-items:start}article,aside{background:white;border-radius:24px;overflow:hidden;box-shadow:0 8px 32px #2449730b}aside{padding:24px}header{height:162px;color:white;padding:26px;background:linear-gradient(90deg,#061e43ee,transparent),url(cities.jpg) center top / 100% 301%;position:relative}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-1px;margin:6px 0}h2{font-size:21px;letter-spacing:-.7px}small,label,footer{font-size:13px;color:#516581}label{display:block;margin:20px 0 7px;font-weight:600}input,select{width:100%}#stops>div{padding:14px 0;border-bottom:1px solid #e6edf6}#stops span{flex:1;overflow-wrap:anywhere}#stops input{width:55px;padding:8px}.flat{border:none;background:none;color:#1558be;padding:7px}#add{width:100%;margin-top:12px}#days{padding:0 22px}
+#stops input{width:100%;padding:7px 3px;font-size:13px}
+#stops label{flex:1;min-width:0;margin:6px 0 0}
+#stops .flat{padding:6px}
+#stops span{font-weight:600}
+#query{flex:1}
+#choices button{text-align:left;width:100%;margin-top:5px}
+#error,#warning{color:#99381a;margin-top:8px}
+.grid{display:grid;grid-template-columns:70px minmax(0,1fr) 48px 65px 56px 56px 20px;align-items:center;text-align:center}
+.grid>:nth-child(-n+2){text-align:left}
+#columns{font-weight:600;font-size:12px;color:#516581;background:#f6f9fd;padding:10px 22px}
+.day{border:0;border-bottom:1px solid #e6edf6;width:100%;height:57px;padding:0;border-radius:0;font-size:15px;font-weight:400}
+.day[aria-expanded=true]{background:#edf5ff}
+.city{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.rain{color:#1760a8;font-size:13px}
+.weather{width:34px;margin:auto}
+.day b{font-size:16px}
+.detail{padding:14px;background:#f4f8ff;line-height:1.75;overflow-wrap:anywhere}
+.hours{display:flex;overflow:auto;gap:8px;margin-top:10px}
+.hours>div{flex:none;padding:9px;text-align:center;background:white;border-radius:10px}
+.hours svg{display:block;width:32px;margin:auto}
+.bottom{padding:16px 22px;flex-wrap:wrap}
+.bottom small{flex:1;min-width:120px}
+footer{padding-block:20px;flex-wrap:wrap}
+a{color:inherit}#edit{display:none}
+button:disabled{opacity:.55;cursor:default}
+@media(max-width:930px){
+main{grid-template-columns:minmax(0,1fr)}aside{display:none;padding:16px}aside.open{display:block}
+#edit{display:inline-block}nav{height:60px}main,nav,footer{padding-inline:10px}
+header{height:120px;padding:16px}h1{font-size:24px}
+.grid{grid-template-columns:51px minmax(0,1fr) 33px 42px 35px 35px 13px}
+#columns{padding:8px 10px;font-size:11px}
+.day{height:52px;font-size:13px}.day b{font-size:14px}.weather{width:29px}
+#days{padding:0 10px}.bottom{padding:12px}.bottom small{flex-basis:100%}
+button,.primary{padding:10px;font-size:14px}strong{font-size:20px}
+}
