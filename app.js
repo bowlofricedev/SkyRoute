@@ -31,6 +31,44 @@ function dateInput(name,value,min,max,apply){
  }
  label.append(input);return label
 }
+const paths={
+ '↑':'M12 19V5m-6 6 6-6 6 6',
+ '↓':'M12 5v14m-6-6 6 6 6-6',
+ '✎':'M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4',
+ '×':'M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7',
+ moon:'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1 1m14 14 1 1M4 20l1-1M19 5l1-1',
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+ refresh:'M20 11a8 8 0 1 0-2 6M20 4v7h-7',
+ drop:'M12 2Q5 11 5 15a7 7 0 1 0 14 0q0-4-7-13Z',
+ more:'M6 9l6 6 6-6'
+}
+function glyph(key){
+ const node=el('span','','glyph')
+ node.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[key]+'"/></svg>'
+ return node
+}
+let dark=matchMedia('(prefers-color-scheme: dark)').matches
+try{if(localStorage.skytheme)dark=localStorage.skytheme==='dark'}catch{}
+function theme(){
+ document.documentElement.dataset.theme=dark?'dark':'light'
+ $('theme').replaceChildren(glyph(dark?'sun':'moon'))
+ $('theme').setAttribute('aria-label',dark?t('Modo claro','Light mode'):t('Modo oscuro','Dark mode'))
+}
+$('theme').onclick=()=>{
+ dark=!dark;theme()
+ try{localStorage.skytheme=dark?'dark':'light'}catch{}
+}
+$('rename').onclick=()=>{
+ $('custom').value=trip.name||''
+ $('custom').placeholder=$('title').textContent
+ $('naming').showModal()
+}
+$('nameform').onsubmit=e=>{
+ e.preventDefault();trip.name=$('custom').value.trim();$('naming').close();refresh()
+}
+$('close').onclick=()=>$('naming').close()
+$('cancel').onclick=()=>{editing=-1;clearSearch();labels()}
 function editor(){
  $('warning').textContent=''
  $('stops').replaceChildren()
@@ -41,9 +79,9 @@ function editor(){
  const start=day,end=shift(start,s[3]-1)
  const wrap=el('div'),line=el('div','','line'),dates=el('div','','line')
  const name=el('span',city(s)+' · '+s[3]+' d')
- line.append(name)
+ line.append(el('b',i+1,'number'),name)
  function action(icon,title,fn,disabled=false){
- const b=button(icon,fn);b.title=title;b.setAttribute('aria-label',title+' '+city(s));b.disabled=disabled;line.append(b)
+ const b=button("",fn);b.append(glyph(icon));b.title=title;b.setAttribute('aria-label',title+' '+city(s));b.disabled=disabled;line.append(b)
  }
  function move(j){trip.stops.splice(j,0,...trip.stops.splice(i,1));change()}
  action('↑',t('Subir','Move up'),()=>move(i-1),!i)
@@ -60,8 +98,14 @@ function editor(){
 }
 function labels(){
  document.documentElement.lang=en?'en':'es'
- const labels={heading:t('Tu itinerario','Your itinerary'),reset:t('Nuevo','New'),find:editing<0?t('Añadir ciudad','Add city'):t('Sustituir ','Replace ')+city(trip.stops[editing])+t(' · Esc para cancelar',' · Esc to cancel'),go:t('Buscar','Search'),add:t('Ver previsión','View forecast'),edit:t('Itinerario','Itinerary'),lang:en?'ES':'EN',update:t('↻ Actualizar','↻ Refresh'),png:t('Descargar PNG','Download PNG'),slogan:t('Todo tu viaje de un vistazo.','Your trip at a glance.')}
+ theme()
+ $('rename').replaceChildren(glyph('✎'))
+ $('rename').setAttribute('aria-label',t('Cambiar nombre del viaje','Rename trip'))
+ $('cancel').hidden=editing<0
+ const labels={namelabel:t('Nombre del viaje','Trip name'),close:t('Cancelar','Cancel'),save:t('Guardar','Save'),cancel:t('Cancelar cambio','Cancel change'),heading:t('Tu itinerario','Your itinerary'),reset:t('Nuevo','New'),find:editing<0?t('Añadir ciudad','Add city'):t('Sustituir ','Replace ')+city(trip.stops[editing]),go:t('Buscar','Search'),add:t('Ver previsión','View forecast'),edit:t('Itinerario','Itinerary'),lang:en?'ES':'EN',update:t('Actualizar','Refresh'),png:t('Descargar PNG','Download PNG'),slogan:t('Todo tu viaje de un vistazo.','Your trip at a glance.')}
  for(const [id,v] of Object.entries(labels))$(id).textContent=v
+ $('png').prepend(glyph('download'))
+ $('update').prepend(glyph('refresh'))
  $('columns').replaceChildren(...t(['Día','Destino','','Lluvia','Mín.','Máx.',''],['Day','Stop','','Rain','Low','High','']).map(x=>el('span',x)))
 }
 async function json(url){
@@ -128,15 +172,18 @@ function draw(){
  for(const r of rows){
  const d=el('button','','day grid')
  const image=el('span','','weather');image.innerHTML=r.icon||'—'
- const arrow=el('span','⌄'),name=el('span',r.name,'city')
+ const arrow=glyph('more'),name=el('span',r.name,'city')
  name.title=r.name
- d.append(el('span',fmt(r.day,'weekday')),name,image,el('span',r.rain,'rain'),el('span',r.low),el('b',r.high),arrow)
+ const rain=el('span',r.rain,'rain')
+ if(r.rain.endsWith('%'))rain.prepend(glyph('drop'))
+ const date=el('span',fmt(r.day,'weekday'),'weekday')
+ d.append(date,name,image,rain,el('span',r.low,'low'),el('b',r.high),arrow)
  d.disabled=!r.reason&&!r.data
  d.setAttribute('aria-expanded','false')
  d.onclick=()=>{
  const open=d.getAttribute('aria-expanded')==='true'
  if(open)d.nextElementSibling.remove();else d.after(detail(r))
- arrow.textContent=open?'⌄':'⌃';d.setAttribute('aria-expanded',String(!open))
+ d.setAttribute('aria-expanded',String(!open))
  }
  $('days').append(d)
  }
@@ -156,10 +203,12 @@ async function refresh(force=false){
  labels();editor()
  let saved=true
  try{localStorage.skyroute=JSON.stringify({...trip,en})}catch{saved=false}
- $('tag').textContent=(trip.demo?t('RUTA DE EJEMPLO','SAMPLE ROUTE'):'SKYROUTE')+'  /  '+total()+t(' DÍAS',' DAYS')
+ $('tag').textContent=(trip.demo?t('RUTA DE EJEMPLO','SAMPLE ROUTE'):'SKYROUTE')+'  /  '+total()+(total()===1?t(' DÍA',' DAY'):t(' DÍAS',' DAYS'))
  $('title').textContent=trip.demo?t('Costa Este · EE. UU.','US East Coast'):t('Mi viaje','My trip')
+ if(trip.name)$('title').textContent=trip.name
+ $('title').title=$('title').textContent
  $('range').textContent=total()?fmt(trip.date,'month')+' – '+fmt(shift(trip.date,total()-1),'month')+'   ·   °C':t('Añade una ciudad','Add a city')
- $('banner').style.backgroundImage=trip.demo?'':'linear-gradient(115deg,#112a59,#11689b)'
+ $('banner').classList.toggle('custom',!trip.demo)
  rows=[];$('png').disabled=true;$('update').disabled=true
  const jobs=new Map()
  for(const s of trip.stops){

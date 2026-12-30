@@ -2,13 +2,14 @@
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SkyRoute · Todo tu viaje de un vistazo</title>
 <link rel="icon" href="icon.svg"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
-<nav><strong><img src="icon.svg" width="36" alt="">SkyRoute</strong><div><button id="edit"></button><button class="flat" id="lang"></button></div></nav>
+<nav><strong><img src="icon.svg" width="40" alt=""><span>Sky<b>Route</b></span></strong><div class="line"><button id="theme" class="flat"></button><button id="edit"></button><button class="flat" id="lang"></button></div></nav>
 <main><aside id="panel"><div class="line"><h2 id="heading"></h2><button class="flat" id="reset"></button></div>
 <div id="stops"></div><p id="warning" role="alert"></p>
 <form id="search"><label id="find" for="query"></label><div class="line"><input id="query" required minlength="2" autocomplete="off"><button type="submit" id="go"></button></div></form>
-<div id="choices"></div><p id="error" role="status"></p><button class="primary" id="add"></button></aside>
-<article><header id="banner"><div><p id="tag"></p><h1 id="title"></h1><p id="range"></p></div></header>
+<div id="choices"></div><button class="flat" id="cancel" hidden></button><p id="error" role="status"></p><button class="primary" id="add"></button></aside>
+<article><header id="banner"><div><p id="tag"></p><div class="line tripname"><h1 id="title"></h1><button id="rename"></button></div><p id="range"></p></div></header>
 <div id="columns" class="grid"></div><div id="days"></div>
 <div class="line bottom"><small id="status" role="status"></small><button id="update"></button><button class="primary" id="png"></button></div></article></main>
 <footer><span id="slogan"></span><a href="https://open-meteo.com/">Weather data · Open-Meteo ↗</a></footer>
+<dialog id="naming"><form id="nameform"><label id="namelabel" for="custom"></label><input id="custom" maxlength="36" autocomplete="off"><div class="line"><button type="button" class="flat" id="close"></button><button class="primary" id="save"></button></div></form></dialog>
 <script src="app.js"></script></html>
